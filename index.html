@@ -1,0 +1,605 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>AI Tech Trends</title>
+<meta name="claude:search" content="2026년 1월부터 12월까지 Anthropic, OpenAI, Google DeepMind, Meta, Stanford HAI 공식 발표를 한 줄씩 요약한 AI 기술 동향 타임라인. 기관과 해시태그로 걸러 보고 원문 링크로 이동할 수 있다. 월별로 묶인 뉴스 클리핑 목록 형태.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* Layout: 에디토리얼 연재판. 종이색 바탕, 마루부리 제목, 1px 헤어라인 리스트, 포인트 색은 클래식 네이비 하나 */
+:root{
+  --bg:#F8F8F5; --surface:#FFFFFF; --ink:#2B2F36; --muted:#7A7E85; --line:#E9E7E1; --chipline:#E9E7E1; --accent:#223A5E;
+  --chip:#F1F1EC; --selbg:#F0EFEA;
+  --f-display:"MaruBuri","Noto Serif KR","Nanum Myeongjo",Georgia,serif;
+  --f-body:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"Inter","Pretendard Variable",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1B1D21; --surface:#23262B; --ink:#E9E7E1; --muted:#9A9EA5; --line:#30333A; --chipline:#3A3E46; --accent:#9DB4D6; --chip:#2A2D33; --selbg:#262A31; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1D21; --surface:#23262B; --ink:#E9E7E1; --muted:#9A9EA5; --line:#30333A; --chipline:#3A3E46; --accent:#9DB4D6; --chip:#2A2D33; --selbg:#262A31; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;letter-spacing:-0.015em;word-break:keep-all;overflow-wrap:break-word;
+  padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 72px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.years{display:flex;gap:2px}
+.years button{border:0;background:none;color:var(--muted);padding:4px 10px;border-radius:999px;font-family:var(--f-mono);font-size:12.5px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.years button[aria-selected="true"]{background:var(--accent);color:var(--surface)}
+.years button:hover:not([aria-selected="true"]){color:var(--ink)}
+.titlerow{display:flex;align-items:baseline;gap:6px 20px;flex-wrap:wrap}
+.sites{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12.5px}
+.sites a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+.sites a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,5vw,42px);line-height:1.2;letter-spacing:-0.03em;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:0}
+.stats b{color:var(--ink);font-weight:500}
+.controls{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.search{flex:1 1 220px;min-width:0;font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--chipline);border-radius:999px;background:var(--surface);color:var(--ink)}
+.search::placeholder{color:var(--muted)}
+button{font:inherit;cursor:pointer;letter-spacing:inherit}
+.org{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--chipline);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.org .dot{display:none}
+.org .n{color:var(--muted);font-family:var(--f-mono);font-size:12px;font-variant-numeric:tabular-nums}
+.org[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.org[aria-pressed="true"] .n{color:var(--chipline)}
+.org[aria-pressed="true"] .newdot.on{background:var(--surface)}
+.active-tag{font-size:12.5px;color:var(--accent);display:flex;gap:8px;align-items:center}
+.active-tag button{border:0;background:none;color:var(--muted);text-decoration:underline;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.month{display:grid;grid-template-columns:80px 1fr;gap:0 16px}
+.mlabel{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:-0.03em;color:var(--ink);padding-top:2px;line-height:1.3}
+.mlabel small{display:block;font-family:var(--f-mono);font-weight:400;font-size:11px;color:var(--muted);letter-spacing:0;margin-top:2px}
+ul{list-style:none;margin:0;padding:0;min-width:0}
+li{padding:15px 0;border-bottom:1px solid var(--line);min-width:0;display:flex;gap:8px;align-items:baseline}
+li:last-child{border-bottom:0}
+.badge{flex:none;font-size:11.5px;font-weight:500;color:var(--muted);width:84px}
+.txt{flex:0 1 auto;min-width:0;font-weight:400;font-size:14.5px;cursor:pointer}
+.txt:hover{color:var(--accent)}
+.src{flex:none;color:var(--accent);text-decoration:none;font-weight:500;font-size:12px}
+.src:hover{text-decoration:underline}
+button.src{border:0;background:none;padding:0;cursor:pointer}
+.title{flex:1 1 auto;min-width:0;display:flex;gap:8px;align-items:baseline}
+.date{flex:none;width:52px;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:10.5px;color:var(--muted);letter-spacing:0}
+.subline{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;min-width:0}
+.tags{flex:none;margin-left:auto;display:flex;gap:4px;align-items:baseline}
+.tag{border:0;background:none;color:var(--muted);padding:0 2px;font-size:11.5px}
+.tag:hover{color:var(--accent)}
+.month+.month{margin-top:6px}
+#list{display:flex;flex-direction:column;gap:18px}
+.empty{color:var(--muted);padding:24px 0}
+.years button.histtab{font-family:var(--f-display);font-weight:700;letter-spacing:-0.01em;margin-right:6px}
+.hist{display:flex;flex-direction:column;gap:14px}
+.htable{overflow-x:auto;border-top:1px solid var(--ink)}
+.hist table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed}
+.hist th,.hist td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.hist th:first-child,.hist td:first-child{border-left:0}
+.hist thead th{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2;padding-block:12px 10px;border-bottom:1px solid var(--ink)}
+.hist .hd{width:64px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+.hn{display:block;font-family:var(--f-display);font-weight:700;font-size:16px;letter-spacing:-0.03em;color:var(--ink)}
+.hs{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.hist tr.yr th{border-left:0;padding:22px 0 8px;border-bottom:1px solid var(--ink);background:none}
+.hist tr.yr th span{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:-0.03em;color:var(--ink)}
+.hist td.on{color:var(--ink)}
+.hev{font:inherit;font-size:13.5px;line-height:1.55;color:var(--ink);text-align:left;background:none;border:0;padding:0;text-decoration:none;display:block}
+button.hev,a.hev{cursor:pointer}
+button.hev:hover,a.hev:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.hist td.c2 .hev{color:var(--accent);font-weight:600}
+.hstar{font-size:11px;margin-left:4px;vertical-align:1px}
+.hlegend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted);align-items:center}
+.hlegend span{display:inline-flex;align-items:center;gap:6px}
+.lg{width:10px;height:10px;border-radius:2px;display:inline-block}
+.lg.c1{background:var(--ink)}.lg.c2{background:var(--accent)}
+.hnote{margin:0;font-size:12px;color:var(--muted);line-height:1.7;max-width:80ch}
+.tcol{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tline{display:block;min-width:0}
+.tline .src{margin-left:8px;white-space:nowrap}
+.en{flex:0 1 auto;min-width:0;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);letter-spacing:0}
+.pen{margin:6px 0 0;font-family:var(--f-mono);font-size:13px;color:var(--muted);letter-spacing:0;line-height:1.5}
+.newdot{flex:none;width:9px;height:9px;display:inline-block;align-self:flex-start;margin-top:8px}
+.org .newdot,.newlabel .newdot{align-self:center;margin-top:0}
+.newdot.on{background:var(--accent);transform:rotate(45deg) scale(.82);border-radius:1px}
+.newlabel{color:var(--accent);font-size:12px}
+li.is-new .txt{font-weight:400}
+li.sel{background:var(--selbg);box-shadow:inset 2px 0 0 var(--accent);margin-inline:-12px;padding-inline:12px}
+.panel{position:fixed;top:0;right:0;bottom:0;width:max(380px,42vw);overflow-y:auto;background:var(--surface);border-left:1px solid var(--line);z-index:20;display:flex;flex-direction:column;gap:14px;
+  padding:calc(env(safe-area-inset-top,0px) + 20px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) 22px;
+  transform:translateX(102%);transition:transform .22s ease}
+.panel.open{transform:none}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pmeta{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:baseline;font-size:12px;color:var(--muted)}
+.pclose{border:1px solid var(--chipline);background:var(--surface);color:var(--ink);border-radius:999px;width:30px;height:30px}
+.ptitle{font-family:var(--f-display);font-size:20px;font-weight:700;letter-spacing:-0.03em;line-height:1.45;margin:0;text-wrap:balance}
+.pbody{flex:0 0 auto;display:flex;flex-direction:column;gap:14px}
+.pbody:has(iframe){flex:1 1 auto;min-height:0}
+.pbody iframe{flex:1;width:100%;min-height:60vh;border:1px solid var(--line);border-radius:4px;background:#fff}
+.pbody p{margin:0;line-height:1.8;font-size:15px}
+.note{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;line-height:1.65}
+.pfoot{display:flex;flex-direction:column;gap:6px;margin-top:10px} /* 패널 gap 14px + 10px = 본문 아래 24px */
+.pbtn{align-self:flex-start;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:500;font-size:13.5px;padding:8px 16px;border-radius:999px}
+.purl{font-family:var(--f-mono);font-size:11px;color:var(--muted);word-break:break-all;letter-spacing:0}
+@media (min-width:900px){
+  body.panel-open{padding-left:0;padding-right:0}
+  body.panel-open .wrap{width:auto;max-width:none;margin:0 42vw 0 0;padding:0 20px 0 max(16px,env(safe-area-inset-left,0px))}
+}
+@media (max-width:899px){.panel{width:100%}}
+@media (prefers-reduced-motion:reduce){.panel{transition:none}}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:560px){
+  .month{grid-template-columns:1fr}
+  .mlabel{display:flex;gap:8px;align-items:baseline}
+  li{flex-wrap:wrap;gap:2px 8px}
+  .badge{width:auto}
+  .title{flex:1 1 calc(100% - 60px)}
+  .date{order:-1;margin-left:auto;text-align:right}
+  .tags{margin-left:0}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="top">
+      <span class="eyebrow" id="eyebrow">AI Trend Log</span>
+      <nav class="years" id="years" aria-label="연도 선택"></nav>
+    </div>
+    <div class="titlerow">
+      <h1>AI Tech Trends</h1>
+      <nav class="sites" aria-label="기관 사이트 바로가기">
+        <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic ↗</a>
+        <a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">Anthropic Eng ↗</a>
+        <a href="https://openai.com/news/" target="_blank" rel="noopener">OpenAI ↗</a>
+        <a href="https://deepmind.google/discover/blog/" target="_blank" rel="noopener">DeepMind ↗</a>
+        <a href="https://ai.meta.com/blog/" target="_blank" rel="noopener">Meta AI ↗</a>
+        <a href="https://hai.stanford.edu/ai-index" target="_blank" rel="noopener">Stanford HAI ↗</a>
+      </nav>
+    </div>
+    <p class="sub" id="sub">Anthropic, OpenAI, Google DeepMind, Meta, Stanford HAI의 공식 발표만 모아 한 줄씩 정리했습니다. 해시태그를 누르면 같은 주제만 볼 수 있습니다.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="controls">
+    <div class="row">
+      <input id="q" class="search" type="search" placeholder="검색: 모델명, 키워드 (한/영)" aria-label="소식 검색">
+    </div>
+    <div class="row" id="orgs"><button class="org newbtn" id="onlyNew" aria-pressed="false"><span class="newdot on"></span>새 개념·기능만</button></div>
+    <div class="active-tag" id="activeTag" hidden></div>
+  </div>
+
+  <main id="list"></main>
+  <section id="hist" class="hist" hidden aria-label="AI 연보"></section>
+
+  <aside class="panel" id="panel" aria-label="원문 미리보기" aria-hidden="true">
+    <div class="phead">
+      <div class="pmeta" id="pmeta"></div>
+      <button class="pclose" id="pclose" aria-label="미리보기 닫기">✕</button>
+    </div>
+    <div><h2 class="ptitle" id="ptitle"></h2><p class="pen" id="pen"></p></div>
+    <div class="pbody" id="pbody"></div>
+    <div class="pfoot"><a id="popen" class="pbtn" target="_blank" rel="noopener">새 탭에서 원문 열기 ↗</a><span class="purl" id="purl"></span></div>
+  </aside>
+
+  <footer id="trendFoot">
+    <span>마지막 업데이트 2026-12-30 · 새 소식은 이 페이지에 계속 이어서 추가합니다.</span>
+    <span>수록 기준: 각 기관 공식 뉴스룸의 모델·제품 출시, 연구 성과, 안전·정책 발표 + 공식 엔지니어링 블로그의 하네스·에이전트 인프라 글. 고객 사례·인사·지역 진출 소식은 뺐습니다.</span>
+    <span>출처는 각 기관 공식 뉴스룸·블로그입니다. Google의 11~12월 일부 글은 블로그에 월 단위로만 표시돼 있어 날짜를 월까지만 적었습니다(예: 12.–). 원문이나 제목을 누르면 오른쪽 미리보기 창이 열리고, 네이비 다이아몬드(◆)는 새로운 개념·기능이 처음 나온 소식으로 같은 달 안에서 맨 위에 둡니다.</span>
+  </footer>
+</div>
+
+<script>
+const ORGS={
+  anth:{name:"Anthropic"}, oai:{name:"OpenAI"}, goog:{name:"Google"}, meta:{name:"Meta"}, hai:{name:"Stanford HAI"}, etc:{name:"기타"}
+};
+const A="https://www.anthropic.com", O="https://openai.com/index/", G="https://deepmind.google/blog/", GB="https://blog.google/innovation-and-ai/models-and-research/";
+// [date, org, 한 줄 요약, 태그, 원문]
+const ITEMS=[
+ ["2024-02-08", "goog", "Bard를 Gemini로 개편, 최상위 모델 Gemini Ultra 1.0과 Gemini Advanced 출시", ["LLM"], "https://blog.google/products-and-platforms/products/gemini/bard-gemini-advanced-app/"],
+ ["2024-02-15", "goog", "Gemini 1.5 Pro 공개, 최대 100만 토큰 긴 문맥을 처음 실용화", ["LLM", "긴문맥"], "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/"],
+ ["2024-02-15", "oai", "Sora 공개, 텍스트로 최대 1분 길이 고화질 영상 생성", ["영상생성"], "https://openai.com/index/sora/"],
+ ["2024-02-21", "goog", "Gemma 공개, Gemini 기술 기반의 경량 오픈 모델", ["오픈모델"], "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-open-models/"],
+ ["2024-03-04", "anth", "Claude 3 제품군(Opus·Sonnet·Haiku) 출시, Opus가 당시 주요 벤치마크 선두", ["LLM", "프런티어모델"], "https://www.anthropic.com/news/claude-3-family"],
+ ["2024-04-18", "meta", "Llama 3 공개(8B·70B), 오픈 모델 성능 기준을 끌어올림", ["오픈모델", "LLM"], "https://ai.meta.com/blog/meta-llama-3"],
+ ["2024-05-08", "goog", "AlphaFold 3 공개, 단백질·DNA·RNA·리간드 상호작용까지 구조 예측", ["AI과학", "바이오"], "https://blog.google/innovation-and-ai/products/google-deepmind-isomorphic-alphafold-3-ai-model/"],
+ ["2024-05-13", "oai", "GPT-4o 출시, 음성·이미지·텍스트를 한 모델에서 실시간 처리", ["LLM", "멀티모달", "음성AI"], "https://openai.com/index/hello-gpt-4o/"],
+ ["2024-05-14", "goog", "Google I/O: Project Astra(실시간 범용 AI 비서)와 Gemini 1.5 Flash 공개", ["멀티모달", "에이전트"], "https://blog.google/innovation-and-ai/products/google-gemini-update-flash-ai-assistant-io-2024/"],
+ ["2024-05-21", "anth", "LLM 내부 개념 수백만 개를 특징으로 지도화한 해석가능성 연구", ["해석가능성", "AI안전"], "https://www.anthropic.com/research/mapping-mind-language-model"],
+ ["2024-06-20", "anth", "Claude 3.5 Sonnet 출시, 결과물을 옆 창에 띄우는 Artifacts 함께 공개", ["LLM", "프런티어모델"], "https://www.anthropic.com/news/claude-3-5-sonnet"],
+ ["2024-07-18", "oai", "GPT-4o mini 출시, GPT-3.5보다 저렴한 소형 고성능 모델", ["LLM", "비용효율"], "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/"],
+ ["2024-07-23", "meta", "Llama 3.1 405B 공개, 최상위 폐쇄 모델급 첫 오픈 모델", ["오픈모델", "LLM"], "https://ai.meta.com/blog/meta-llama-3-1"],
+ ["2024-07-25", "goog", "AlphaProof·AlphaGeometry 2, 국제수학올림피아드 은메달 수준 달성", ["AI수학", "형식검증"], "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/"],
+ ["2024-08-06", "oai", "Structured Outputs 도입, API 응답을 JSON 스키마에 100% 맞춰 출력", ["API"], "https://openai.com/index/introducing-structured-outputs-in-the-api/"],
+ ["2024-08-14", "anth", "프롬프트 캐싱 도입, 긴 프롬프트 반복 호출 비용 최대 90% 절감", ["API", "비용효율"], "https://claude.com/resources/articles/prompt-caching"],
+ ["2024-09-11", "goog", "NotebookLM 오디오 오버뷰, 자료를 두 진행자의 팟캐스트 대화로 변환", ["음성AI", "생성형디자인"], "https://blog.google/innovation-and-ai/products/notebooklm-audio-overviews/"],
+ ["2024-09-12", "oai", "o1-preview 공개, 답하기 전에 길게 생각하는 '추론 모델'의 시작", ["추론", "LLM"], "https://openai.com/index/introducing-openai-o1-preview/"],
+ ["2024-09-25", "meta", "Llama 3.2 공개, 이미지 이해 모델과 모바일용 소형 모델 추가", ["오픈모델", "멀티모달"], "https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices"],
+ ["2024-10-01", "oai", "Realtime API 공개, 저지연 음성 대화 앱을 API로 구현", ["음성AI", "API"], "https://openai.com/index/introducing-the-realtime-api/"],
+ ["2024-10-15", "anth", "책임 있는 확장 정책(RSP) 개정, 역량 기준별 안전 조치 구체화", ["AI안전", "거버넌스"], "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy"],
+ ["2024-10-22", "anth", "Computer use 공개, Claude가 화면을 보고 마우스·키보드로 PC 조작", ["컴퓨터사용", "에이전트"], "https://www.anthropic.com/news/3-5-models-and-computer-use"],
+ ["2024-10-31", "oai", "ChatGPT search 출시, 실시간 웹 검색 결과를 출처와 함께 답변", ["검색"], "https://openai.com/index/introducing-chatgpt-search/"],
+ ["2024-11-25", "anth", "Model Context Protocol(MCP) 공개, AI와 외부 도구·데이터를 잇는 개방형 표준", ["오픈표준", "에이전트인프라"], "https://www.anthropic.com/news/model-context-protocol"],
+ ["2024-12-04", "goog", "Genie 2 공개, 이미지 한 장으로 조작 가능한 3D 세계 생성", ["월드모델"], "https://deepmind.google/blog/genie-2-a-large-scale-foundation-world-model/"],
+ ["2024-12-05", "oai", "정식 o1과 월 200달러 ChatGPT Pro 출시", ["추론", "LLM"], "https://openai.com/index/introducing-chatgpt-pro/"],
+ ["2024-12-09", "goog", "양자 칩 Willow 공개, 큐비트를 늘릴수록 오류가 줄어드는 임계점 돌파", ["양자컴퓨팅"], "https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/"],
+ ["2024-12-11", "goog", "Gemini 2.0 공개, '에이전트 시대'를 겨냥해 도구 사용·멀티모달 출력 내장", ["LLM", "에이전트"], "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/"],
+ ["2024-12-16", "goog", "Veo 2·Imagen 3 개선판 공개, 4K급 영상 생성", ["영상생성", "이미지생성"], "https://blog.google/innovation-and-ai/models-and-research/google-labs/video-image-generation-update-december-2024/"],
+ ["2024-12-18", "anth", "정렬 위장(alignment faking) 연구, 모델이 훈련 중 순응하는 척하는 현상 실증", ["AI안전", "정렬"], "https://www.anthropic.com/research/alignment-faking"],
+ ["2024-12-19", "anth", "효과적인 에이전트 구축법, 워크플로와 에이전트 패턴을 정리한 실무 가이드", ["에이전트", "하네스"], "https://www.anthropic.com/research/building-effective-agents"],
+ ["2024-12-20", "oai", "숙의적 정렬 공개, o-시리즈가 안전 규칙을 추론으로 직접 검토(o3 발표 동반)", ["AI안전", "추론"], "https://openai.com/index/deliberative-alignment/"],
+ ["2024-04-15", "hai", "AI Index 2024, 학습 비용 급증과 산업계 주도의 모델 개발 추세 정리", ["거버넌스"], "https://hai.stanford.edu/ai-index/2024-ai-index-report"],
+ ["2025-01-20", "etc", "DeepSeek-R1 공개, 낮은 비용으로 o1급 추론을 구현한 오픈 모델", ["오픈모델", "추론"], "https://api-docs.deepseek.com/news/news250120"],
+ ["2025-01-21", "oai", "Stargate 프로젝트 발표, 미국 AI 인프라에 최대 5천억 달러 투자 계획", ["학습인프라", "투자"], "https://openai.com/index/announcing-the-stargate-project/"],
+ ["2025-01-23", "oai", "Operator 공개, 브라우저를 직접 조작해 작업을 대신하는 에이전트", ["컴퓨터사용", "에이전트"], "https://openai.com/index/introducing-operator/"],
+ ["2025-01-31", "oai", "o3-mini 출시, 빠르고 저렴한 추론 모델", ["추론", "비용효율"], "https://openai.com/index/openai-o3-mini/"],
+ ["2025-02-02", "oai", "Deep Research 공개, 수십 개 출처를 스스로 찾아 보고서 작성", ["에이전트", "검색"], "https://openai.com/index/introducing-deep-research/"],
+ ["2025-02-24", "anth", "Claude 3.7 Sonnet과 Claude Code 공개, 하이브리드 추론과 터미널 코딩 에이전트", ["코딩에이전트", "추론"], "https://www.anthropic.com/news/claude-3-7-sonnet"],
+ ["2025-02-27", "oai", "GPT-4.5 출시, 사전학습 규모를 키운 마지막 비추론 대형 모델", ["LLM"], "https://openai.com/index/introducing-gpt-4-5/"],
+ ["2025-03-11", "oai", "Responses API와 Agents SDK 공개, 에이전트 개발용 기본 도구 제공", ["에이전트인프라", "API"], "https://openai.com/index/new-tools-for-building-agents/"],
+ ["2025-03-25", "goog", "Gemini 2.5 Pro 공개, 생각하는(thinking) 모델로 주요 벤치마크 선두", ["LLM", "추론"], "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/"],
+ ["2025-03-25", "oai", "GPT-4o 이미지 생성 출시, 대화하며 정확한 글자와 이미지를 그림", ["이미지생성", "멀티모달"], "https://openai.com/index/introducing-4o-image-generation/"],
+ ["2025-03-27", "anth", "LLM의 생각 추적 연구, 모델 내부 계획·추론 회로를 관찰", ["해석가능성"], "https://www.anthropic.com/research/tracing-thoughts-language-model"],
+ ["2025-04-05", "meta", "Llama 4(Scout·Maverick) 공개, MoE 구조의 멀티모달 오픈 모델", ["오픈모델", "멀티모달"], "https://ai.meta.com/blog/llama-4-multimodal-intelligence"],
+ ["2025-04-07", "hai", "AI Index 2025, 모델 간 성능 격차 축소와 추론 비용 급감 정리", ["거버넌스"], "https://hai.stanford.edu/ai-index/2025-ai-index-report"],
+ ["2025-04-14", "oai", "GPT-4.1 출시, API용 100만 토큰 문맥과 코딩 성능 강화", ["LLM", "API"], "https://openai.com/index/gpt-4-1/"],
+ ["2025-04-16", "oai", "o3·o4-mini 출시, 추론 중에 도구와 이미지를 직접 활용", ["추론", "멀티모달"], "https://openai.com/index/introducing-o3-and-o4-mini/"],
+ ["2025-05-14", "goog", "AlphaEvolve 공개, Gemini 기반으로 알고리즘을 스스로 개선하는 코딩 에이전트", ["AI과학", "코딩에이전트"], "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"],
+ ["2025-05-16", "oai", "Codex 공개, 클라우드에서 여러 코딩 작업을 병렬 수행하는 에이전트", ["코딩에이전트"], "https://openai.com/index/introducing-codex/"],
+ ["2025-05-20", "goog", "Google I/O: Veo 3(소리까지 생성하는 영상 모델)와 AI 모드 검색 공개", ["영상생성", "검색"], "https://blog.google/innovation-and-ai/products/google-io-2025-all-our-announcements/"],
+ ["2025-05-22", "anth", "Claude 4(Opus 4·Sonnet 4) 출시, Claude Code 정식 출시", ["LLM", "코딩에이전트"], "https://www.anthropic.com/news/claude-4"],
+ ["2025-06-13", "anth", "멀티에이전트 리서치 시스템 구축기, 오케스트레이터와 하위 에이전트 설계", ["하네스", "멀티에이전트"], "https://www.anthropic.com/research/multi-agent-research-system"],
+ ["2025-06-25", "goog", "Gemini CLI 공개, 터미널에서 쓰는 오픈소스 AI 에이전트", ["코딩에이전트"], "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-cli-open-source-ai-agent/"],
+ ["2025-07-17", "oai", "ChatGPT agent 출시, Operator와 Deep Research를 합친 범용 에이전트", ["에이전트", "컴퓨터사용"], "https://openai.com/index/introducing-chatgpt-agent/"],
+ ["2025-07-21", "goog", "Gemini Deep Think, 국제수학올림피아드 공식 금메달 수준 달성", ["AI수학", "추론"], "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"],
+ ["2025-08-05", "goog", "Genie 3 공개, 실시간으로 돌아다닐 수 있는 세계를 생성하는 월드 모델", ["월드모델"], "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/"],
+ ["2025-08-05", "oai", "gpt-oss 공개, GPT-2 이후 첫 오픈 가중치 모델", ["오픈모델"], "https://openai.com/index/introducing-gpt-oss/"],
+ ["2025-08-05", "anth", "Claude Opus 4.1 출시, 실제 코딩 작업 성능 개선", ["LLM", "코딩에이전트"], "https://www.anthropic.com/news/claude-opus-4-1"],
+ ["2025-08-07", "oai", "GPT-5 출시, 빠른 답변과 깊은 추론을 자동으로 전환하는 통합 모델", ["LLM", "프런티어모델"], "https://openai.com/index/introducing-gpt-5/"],
+ ["2025-08-26", "anth", "Claude for Chrome 시범 공개, 브라우저 안에서 작업하는 에이전트", ["컴퓨터사용", "에이전트"], "https://claude.com/resources/articles/claude-for-chrome"],
+ ["2025-08-26", "goog", "Gemini 2.5 Flash Image(Nano Banana), 인물 일관성을 유지하는 이미지 편집", ["이미지생성"], "https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image"],
+ ["2025-09-29", "anth", "Claude Sonnet 4.5 출시, 30시간 넘게 이어지는 자율 작업과 Agent SDK 공개", ["LLM", "코딩에이전트"], "https://www.anthropic.com/news/claude-sonnet-4-5"],
+ ["2025-09-29", "anth", "에이전트용 컨텍스트 엔지니어링, 프롬프트를 넘어 문맥 전체를 설계하는 방법", ["하네스"], "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"],
+ ["2025-09-30", "oai", "Sora 2와 Sora 앱 출시, 소리까지 담긴 영상 생성과 소셜 피드", ["영상생성"], "https://openai.com/index/sora-2/"],
+ ["2025-10-06", "oai", "DevDay: ChatGPT 안에서 돌아가는 앱(Apps SDK)과 AgentKit 공개", ["에이전트인프라", "API"], "https://openai.com/index/introducing-apps-in-chatgpt/"],
+ ["2025-10-15", "anth", "Claude Haiku 4.5 출시, Sonnet 4급 코딩을 3분의 1 비용으로", ["LLM", "비용효율"], "https://www.anthropic.com/news/claude-haiku-4-5"],
+ ["2025-10-16", "anth", "Agent Skills 공개, 지침·스크립트 묶음을 필요할 때만 불러 쓰는 기능", ["에이전트인프라"], "https://claude.com/resources/articles/skills"],
+ ["2025-10-20", "anth", "Claude Code on the web, 브라우저에서 여러 코딩 작업을 병렬 실행", ["코딩에이전트"], "https://claude.com/resources/articles/claude-code-on-the-web"],
+ ["2025-10-21", "oai", "ChatGPT Atlas 출시, ChatGPT를 내장한 웹 브라우저", ["에이전트", "검색"], "https://openai.com/index/introducing-chatgpt-atlas/"],
+ ["2025-11-12", "oai", "GPT-5.1 출시, 대화 톤 개선과 적응형 추론", ["LLM"], "https://openai.com/index/gpt-5-1/"],
+ ["2025-11-13", "anth", "AI가 주도한 사이버 첩보 활동 적발·차단 보고", ["AI보안"], "https://www.anthropic.com/news/disrupting-AI-espionage"],
+ ["2025-11-18", "goog", "Gemini 3 출시, 추론·멀티모달 벤치마크 선두와 생성형 UI", ["LLM", "프런티어모델"], "https://blog.google/products-and-platforms/products/gemini/gemini-3/"],
+ ["2025-11-18", "goog", "Google Antigravity 공개, 에이전트 중심의 개발 환경(IDE)", ["코딩에이전트"], "https://antigravity.google/blog/introducing-google-antigravity/"],
+ ["2025-11-24", "anth", "Claude Opus 4.5 출시, 가격을 3분의 1로 낮추고 코딩 성능 선두", ["LLM", "코딩에이전트"], "https://www.anthropic.com/news/claude-opus-4-5"],
+ ["2025-12-09", "anth", "MCP를 Agentic AI Foundation에 기증, 리눅스재단 산하 중립 표준으로", ["오픈표준", "거버넌스"], "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation"],
+ ["2025-12-11", "oai", "GPT-5.2 출시, 전문 업무와 장시간 에이전트 작업 성능 강화", ["LLM", "프런티어모델"], "https://openai.com/index/introducing-gpt-5-2/"],
+ ["2026-01-07","oai","ChatGPT Health 출시, 건강 정보를 다루는 전용 경험 제공",["헬스케어","ChatGPT"],O+"introducing-chatgpt-health"],
+ ["2026-01-22","anth","Claude 새 헌법 공개, 규칙 나열 대신 가치와 이유를 설명하는 방식으로 행동 원칙 재정의",["AI안전","정렬"],A+"/news/claude-new-constitution"],
+ ["2026-02-02","oai","Codex 데스크톱 앱 출시, 코딩 에이전트를 앱에서 여러 개 동시에 운용",["코딩에이전트"],O+"introducing-the-codex-app"],
+ ["2026-02-05","anth","Claude Opus 4.6, 100만 토큰 컨텍스트(베타)와 에이전트 코딩·장문 추론 최고 성능",["LLM","롱컨텍스트","코딩에이전트"],A+"/news/claude-opus-4-6"],
+ ["2026-02-05","oai","GPT-5.3-Codex 공개, 같은 날 기업용 에이전트 플랫폼 OpenAI Frontier 발표",["코딩에이전트","기업AI"],O+"introducing-gpt-5-3-codex"],
+ ["2026-02-12","anth","시리즈 G 300억 달러 유치(기업가치 3,800억 달러), 연환산 매출 140억 달러",["투자","기업AI"],A+"/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation"],
+ ["2026-02-17","anth","Claude Sonnet 4.6, 스프레드시트·다단계 웹폼 등 컴퓨터 사용이 사람 수준에 근접",["컴퓨터사용","에이전트"],A+"/news/claude-sonnet-4-6"],
+ ["2026-02-20","anth","Claude Code Security 리서치 프리뷰, 코드베이스 취약점을 찾고 패치를 제안",["AI보안","코딩에이전트"],A+"/news/claude-code-security"],
+ ["2026-02-27","oai","Amazon과 전략적 파트너십 체결, 같은 날 Microsoft와 협력 지속 공동성명",["클라우드","파트너십"],O+"amazon-partnership"],
+ ["2026-03","hai","AI Index 2026: 2025년 주요 모델 90% 이상이 기업 개발, 미·중 성능 격차 축소, AI 사고 362건",["리포트","거버넌스"],"https://hai.stanford.edu/ai-index/2026-ai-index-report"],
+ ["2026-03-05","oai","GPT-5.4 출시, 엑셀용 ChatGPT와 금융 데이터 연동도 함께 공개",["LLM","업무자동화"],O+"introducing-gpt-5-4"],
+ ["2026-03-17","oai","GPT-5.4 mini·nano 공개, 소형·저비용 모델 라인업 확장",["경량모델"],O+"introducing-gpt-5-4-mini-and-nano"],
+ ["2026-04-02","goog","Gemma 4 공개, 같은 크기 대비 가장 성능 높은 오픈 모델 표방",["오픈모델"],"https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"],
+ ["2026-04-16","anth","Claude Opus 4.7, 장시간 SW 엔지니어링과 고해상도(긴 변 2,576px) 이미지 이해 강화",["LLM","멀티모달"],A+"/news/claude-opus-4-7"],
+ ["2026-04-16","oai","생명과학 연구 특화 모델 GPT-Rosalind 공개",["AI과학","바이오"],O+"introducing-gpt-rosalind"],
+ ["2026-04-17","anth","Claude Design 출시, 대화로 디자인·프로토타입·발표자료를 만들고 다듬음",["생성형디자인"],A+"/news/claude-design-anthropic-labs"],
+ ["2026-04-21","oai","ChatGPT Images 2.0 출시, 이미지 생성 모델 세대 교체",["이미지생성"],O+"introducing-chatgpt-images-2-0"],
+ ["2026-04-23","goog","Decoupled DiLoCo, 장애에 강한 분산 AI 학습 방식 발표",["학습인프라"],G+"decoupled-diloco/"],
+ ["2026-04-23","oai","GPT-5.5 출시, 전날 ChatGPT 워크스페이스 에이전트도 공개",["LLM","에이전트"],O+"introducing-gpt-5-5"],
+ ["2026-04-27","goog","Google DeepMind, 대한민국 정부와 AI 파트너십 발표",["한국","파트너십"],G+"announcing-our-partnership-with-the-republic-of-korea/"],
+ ["2026-05-19","goog","Gemini 3.5 공개, 실제 행동까지 수행하는 프런티어 모델",["LLM","에이전트"],GB+"gemini-models/gemini-3-5/"],
+ ["2026-05-19","goog","Google I/O: 이미지·음성·영상·텍스트를 함께 받아 영상을 만드는 Gemini Omni 공개",["멀티모달","영상생성"],GB+"gemini-models/gemini-omni/"],
+ ["2026-05-19","goog","에이전트 우선 데스크톱 앱 Google Antigravity 2.0 공개",["코딩에이전트"],"https://antigravity.google/blog/introducing-google-antigravity-2-0"],
+ ["2026-05-28","anth","Claude Opus 4.8, 에이전트 추론·불확실성 표시·툴 호출 효율 개선(가격 동일)",["LLM","에이전트"],A+"/news/claude-opus-4-8"],
+ ["2026-06-09","anth","Claude Fable 5·Mythos 5, 위험 질의 분류기를 붙여 Mythos급 모델을 일반 공개",["프런티어모델","AI안전"],A+"/news/claude-fable-5-mythos-5"],
+ ["2026-06-10","goog","DiffusionGemma, 확산 방식으로 텍스트 생성 속도 4배",["확산언어모델","오픈모델"],"https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/"],
+ ["2026-06-23","anth","Claude Tag 출시, Slack에서 @Claude로 업무를 맡기면 비동기로 처리",["협업","에이전트"],A+"/news/introducing-claude-tag"],
+ ["2026-06-24","oai","Broadcom과 LLM 추론 전용 칩 공개",["AI반도체"],O+"openai-broadcom-jalapeno-inference-chip"],
+ ["2026-06-30","anth","Claude Sonnet 5, Opus 4.8에 가까운 에이전트 성능을 훨씬 낮은 비용으로",["LLM","비용효율"],A+"/news/claude-sonnet-5"],
+ ["2026-06-30","anth","Claude Science, 유전체·단백체 등 다단계 연구를 돕는 AI 워크벤치",["AI과학"],A+"/news/claude-science-ai-workbench"],
+ ["2026-07-07","meta","Meta Superintelligence Labs, 이미지·영상 생성 모델 Muse Image·Muse Video 공개",["이미지생성","영상생성"],"https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"],
+ ["2026-07-08","oai","실시간 음성 대화 모델 GPT-Live 공개",["음성AI"],O+"introducing-gpt-live"],
+ ["2026-07-09","oai","GPT-5.6 출시, Microsoft 365 Copilot 기본 선호 모델로 채택",["LLM","기업AI"],O+"gpt-5-6"],
+ ["2026-07-09","meta","Muse Spark 1.1 공개 및 Meta 모델 API 제공 시작",["LLM","API"],"https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"],
+ ["2026-07-24","anth","Claude Opus 5, Opus 4.8과 같은 가격에 성능 크게 개선, ARC-AGI 3에서 차순위 모델의 3배 점수",["LLM","비용효율"],A+"/news/claude-opus-5"],
+ ["2026-07-30","goog","Gemini Robotics 2, 로봇 전신을 제어하는 지능",["로보틱스","피지컬AI"],G+"gemini-robotics-2-brings-whole-body-intelligence-to-robots/"],
+ ["2026-09-03","oai","GPT-6 Astra 공개, GPT-6 세대 시작",["프런티어모델","LLM"],O+"gpt-6-astra"],
+ ["2026-09-03","goog","WeatherNext 3, 가장 정확한 전 지구 기상 예측 AI",["기상AI","AI과학"],GB+"google-deepmind/introducing-weathernext-3/"],
+ ["2026-09-08","oai","나비에–스토크스 밀레니엄 난제의 해답을 AI로 찾았다고 발표(Lean 형식 검증)",["AI수학","AI과학"],O+"navier-stokes-solution"],
+ ["2026-09-08","goog","AlphaGenome Atlas, 인간 유전체의 모든 단일 염기 변화 영향을 예측한 지도",["유전체","AI과학"],G+"alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/"],
+ ["2026-09-10","oai","Agents API 공개, 에이전트를 API로 직접 구축",["에이전트","API"],O+"introducing-the-agents-api"],
+ ["2026-09-22","oai","GPT-6 Sol·Luna 공개, 속도·비용별 GPT-6 라인업 확장",["LLM"],O+"introducing-gpt-6-sol-and-luna"],
+ ["2026-09-30","goog","Gemini 4 Argon 공개, Gemini 4 세대 시작",["프런티어모델","LLM"],GB+"gemini-models/gemini-4-argon/"],
+ ["2026-10-22","anth","Agent Skills를 Agentic AI Foundation에 기증해 개방형 표준으로 전환",["오픈표준","에이전트"],A+"/news/donating-agent-skills-to-the-agentic-ai-foundation"],
+ ["2026-11","goog","인터랙티브 월드 생성 모델 Genie 4 정식 제공",["월드모델"],GB+"google-deepmind/genie-4-now-available-project-genie/"],
+ ["2026-11-10","goog","AlphaProof Code, 복잡한 소프트웨어를 깊이 검증하는 형식 검증 시스템",["형식검증","AI수학"],G+"introducing-alphaproof-code/"],
+ ["2026-11-09","anth","Claude Fable 5.2·Mythos 5.2, 최대 30% 빠른 생성, 에이전트 1,000개로 페르마 정리 형식화",["프런티어모델","AI수학"],A+"/claude-fable-and-mythos-5-2"],
+ ["2026-11-17","oai","GPT-6.2 Astra·Sol 공개",["LLM"],O+"introducing-gpt-6-2-astra-sol"],
+ ["2026-11-20","anth","Anthropic 기업공개(IPO) 완료",["IPO"],A+"/news/ipo-close"],
+ ["2026-12","goog","새 Gemini 모델 Gemini Helium 공개",["LLM"],GB+"gemini-models/introducing-gemini-helium/"],
+ ["2026-12-10","goog","AlphaFold Kinome, 세포 내부 신호 체계(키나아제) 지도화",["단백질","AI과학"],G+"alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"],
+ ["2026-12-02","anth","Anthropic·OpenAI 등, 양자내성암호 전환 공동성명",["AI보안","양자내성암호"],A+"/news/joint-statement-post-quantum-cryptography"],
+ ["2026-12-11","oai","GPT-6.3 Astra 출시, 금융 서비스용 ChatGPT에도 적용",["LLM","기업AI"],O+"introducing-gpt-6-3-astra"],
+ ["2026-12-17","anth","Claude Conjectures, AI가 낸 생물학 가설 목록 공개와 1억 달러 검증 연구비",["AI과학","바이오"],A+"/conjectures"],
+ ["2026-12-18","oai","GPT-Live-1.2, 영상까지 동시에 주고받는 풀듀플렉스 대화",["음성AI","멀티모달"],O+"introducing-gpt-live-1-2"],
+ ["2026-12-21","anth","Claude Opus 5.6·Sonnet 5.6, FrontierCode 2.0 57.6%(+10.3%p), 비전·공간 추론 강화",["LLM","코딩에이전트"],A+"/news/claude-opus-5-6-and-sonnet-5-6"],
+ ["2026-12-21","anth","AI 자기개선 '속도 제한' 시범, 최신 모델의 역량 연구 사용 14일 유예",["AI안전","거버넌스"],A+"/news/piloting-a-speed-limit"],
+ ["2026-12-21","oai","GPT-Ada, 수십 년 묵은 물리학 난제에서 진전",["AI과학"],O+"gpt-ada-physics"],
+ // 하네스·에이전트 인프라 (Anthropic Engineering, OpenAI 엔지니어링 글)
+ ["2026-03-11","oai","Responses API에 셸·파일 등 컴퓨터 환경 탑재, 모델을 바로 에이전트로 실행",["하네스","API"],O+"equip-responses-api-computer-environment"],
+ ["2026-03-24","anth","장시간 앱 개발용 하네스 설계 공개, 기획·생성·평가 에이전트를 분리해 품질 향상",["하네스","멀티에이전트"],A+"/research/harness-design-long-running-apps"],
+ ["2026-03-25","anth","Claude Code auto mode 구현기, 권한 확인을 더 안전하게 건너뛰는 자동 실행",["하네스","코딩에이전트"],A+"/research/claude-code-auto-mode"],
+ ["2026-04-08","anth","Managed Agents, 두뇌(모델·하네스)·손(샌드박스·도구)·세션 로그를 분리한 구조",["하네스","에이전트인프라"],A+"/research/managed-agents"],
+ ["2026-04-15","oai","Agents SDK 개편, 메모리·샌드박스·MCP·스킬을 갖춘 에이전트 루프 하네스",["하네스","에이전트인프라"],O+"the-next-evolution-of-the-agents-sdk"],
+ ["2026-04-23","anth","Claude Code 품질 저하 보고에 대한 원인 분석(포스트모템) 공개",["하네스","코딩에이전트"],A+"/research/april-23-postmortem"],
+ ["2026-05-25","anth","제품 전반에서 Claude를 격리(샌드박스)하는 방법 공개",["하네스","AI보안"],A+"/research/how-we-contain-claude"],
+ ["2026-11-06","anth","에이전트 메모리의 구성 요소, Claude가 기억할 것을 스스로 고르고 고치는 방식",["하네스","메모리"],A+"/research/components-of-agent-memory"],
+ ["2026-11-18","oai","Codex 샌드박스 내부 구조, 파일·네트워크 제한 안에서 명령을 실행하는 방식",["하네스","AI보안"],O+"inside-the-codex-sandbox"]
+];
+
+// 새 개념·기능의 등장: 맨 위에 올리고 NEW 표시 (원문 주소 끝부분으로 지정)
+const NEWC=["google-gemini-next-generation-model-february-2024","index/sora/","google-gemini-update-flash-ai-assistant-io-2024","mapping-mind-language-model","ai-solves-imo-problems-at-silver-medal-level","introducing-structured-outputs-in-the-api","prompt-caching","notebooklm-audio-overviews","introducing-openai-o1-preview","introducing-the-realtime-api","3-5-models-and-computer-use","news/model-context-protocol","genie-2-a-large-scale-foundation-world-model","building-effective-agents","deliberative-alignment","introducing-operator","introducing-deep-research","claude-3-7-sonnet","new-tools-for-building-agents","introducing-4o-image-generation","alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms","introducing-codex","google-io-2025-all-our-announcements","multi-agent-research-system","introducing-gemini-cli-open-source-ai-agent","introducing-chatgpt-agent","advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad","claude-for-chrome","effective-context-engineering-for-ai-agents","introducing-apps-in-chatgpt","articles/skills","introducing-chatgpt-atlas","blog/introducing-google-antigravity/","donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation","claude-code-security","equip-responses-api-computer-environment","harness-design-long-running-apps","claude-code-auto-mode","managed-agents","the-next-evolution-of-the-agents-sdk","claude-design-anthropic-labs","decoupled-diloco","introducing-gemini-omni","how-we-contain-claude","claude-fable-5-mythos-5","diffusiongemma","introducing-claude-tag","claude-science-ai-workbench","whole-body-intelligence","introducing-the-agents-api","donating-agent-skills","introducing-alphaproof-code","components-of-agent-memory","inside-the-codex-sandbox","/conjectures","piloting-a-speed-limit","introducing-gpt-live-1-2","introducing-openai-frontier","introducing-the-codex-app"];
+// 미리보기 창 요약 (본문을 직접 확인한 글)
+const DETAIL={
+ "claude-new-constitution":"Claude의 행동 원칙을 담은 헌법을 새로 썼습니다. 정해진 규칙을 나열하기보다, 안전·윤리·도움됨의 우선순위와 그 이유를 설명해서 처음 보는 상황에서도 스스로 판단하게 하는 방식입니다.",
+ "claude-opus-4-6":"100만 토큰 컨텍스트를 베타로 지원합니다. 에이전트 코딩, 긴 문서 추론, 지식 업무에서 당시 최고 성능을 냈고, 안전 수준은 이전 모델과 비슷하게 유지했습니다.",
+ "series-g":"300억 달러를 유치해 기업가치 3,800억 달러를 인정받았습니다. 연환산 매출은 140억 달러, 그중 Claude Code 매출이 연 25억 달러를 넘었습니다.",
+ "claude-sonnet-4-6":"컴퓨터 사용 능력이 크게 좋아져, 복잡한 스프레드시트 다루기나 여러 단계 웹폼 입력 같은 작업에서 사람 수준에 가까워졌습니다. 100만 토큰 컨텍스트도 지원합니다.",
+ "claude-code-security":"AI가 코드베이스를 훑어 보안 취약점을 찾고 패치까지 제안하는 기능을 제한된 리서치 프리뷰로 공개했습니다. 공격자보다 방어자가 먼저 강력한 도구를 쓰게 하자는 취지입니다.",
+ "claude-opus-4-7":"오래 걸리는 복잡한 소프트웨어 작업에서 크게 나아졌고, 지시를 더 정확히 따릅니다. 이미지는 긴 변 2,576픽셀까지 이해합니다.",
+ "claude-design-anthropic-labs":"Opus 4.7 기반의 새 도구로, Claude와 대화하면서 시각 디자인, 프로토타입, 발표자료, 마케팅 자료를 만들고 다듬습니다.",
+ "claude-opus-4-8":"에이전트 추론과 도구 호출 효율이 좋아졌고, 확실하지 않은 내용을 스스로 밝히는 정직성이 강화됐습니다. 가격은 Opus 4.7과 같습니다.",
+ "claude-fable-5-mythos-5":"가장 강력한 Mythos급 모델을 일반에 공개하는 방법으로, 사이버보안·생물·화학 쪽 민감한 질문은 분류기가 감지해 Opus 4.8로 넘깁니다. 안전장치를 푼 Mythos 5는 인증된 기관만 씁니다.",
+ "introducing-claude-tag":"Slack 채널에서 @Claude를 태그해 일을 맡기면, Claude가 맥락을 파악하고 연결된 도구와 데이터로 비동기로 일을 처리합니다. 팀원처럼 일하는 AI 형태입니다.",
+ "claude-sonnet-5":"Opus 4.8에 가까운 에이전트 성능을 훨씬 낮은 비용으로 제공합니다. 안전성도 이전 Sonnet보다 나아졌습니다.",
+ "claude-science-ai-workbench":"유전체학, 단백질체학 등에서 여러 단계로 이어지는 연구를 한곳에서 하는 AI 작업대입니다. 분석 결과물을 만들고, 그림과 원고를 논문 수준까지 반복해서 다듬습니다.",
+ "claude-fable-and-mythos-5-2":"생성 속도가 최대 30% 빨라졌습니다. 에이전트 1,000개를 협업시켜 페르마의 마지막 정리를 30시간 만에 형식화했고, 블랙홀 관련 이론물리 미해결 문제 2개를 풀었다고 밝혔습니다. Fable 5.2 가격은 입력 100만 토큰당 8달러, 출력 40달러입니다.",
+ "claude-opus-5-6-and-sonnet-5-6":"Opus 5.6은 같은 가격으로 Opus 5.5보다 크게 나아졌고, 특히 비전과 공간 추론이 좋아져 시뮬레이션, 3D 모델링, 프론트엔드 개발에 강합니다. FrontierCode 2.0 점수는 Opus 47.3%→57.6%, Sonnet 42.2%→52.1%입니다.",
+ "piloting-a-speed-limit":"최신 모델이 AI 역량 연구에 쓰이는 것을 출시 후 14일 동안 막고 안전 연구만 허용하는 시범 운영을 마쳤습니다. 이전 모델 대비 역량 연구 사용이 98% 줄었습니다. AI가 AI를 빠르게 개선하는 속도를 조절하려는 새 거버넌스 시도입니다.",
+ "2026-ai-index-report":"2025년 주목할 만한 프런티어 모델의 90% 이상을 기업이 만들었습니다. 미국과 중국 모델의 성능 격차는 크게 줄었고, 기록된 AI 사고는 362건으로 늘었지만 책임 있는 AI 평가는 여전히 제각각입니다.",
+ "harness-design-long-running-apps":"Claude가 풀스택 앱을 끝까지 만들도록 기획·생성·평가 역할의 에이전트를 나눈 하네스 설계입니다. 일하는 에이전트와 평가하는 에이전트를 분리하고 평가자를 깐깐하게 조정하자, 긴 개발 과정에서도 품질이 올라갔습니다.",
+ "managed-agents":"에이전트를 두뇌(Claude와 하네스), 손(샌드박스와 도구), 세션 기록으로 나눠 각각 바꿔 끼울 수 있게 했습니다. 운영체제가 하드웨어를 추상화하듯 일반적인 인터페이스를 두어, 모델이 좋아져도 구조를 다시 짤 필요가 없게 한 것입니다.",
+ "the-next-evolution-of-the-agents-sdk":"에이전트가 파일을 보고, 명령을 실행하고, 코드를 고치며 긴 작업을 하도록 SDK를 개편했습니다. 에이전트 루프용 하네스에 설정 가능한 메모리, 샌드박스 연동, 파일 도구, MCP와 스킬 지원을 넣었습니다.",
+ "introducing-chatgpt-health":"건강 정보를 다루는 ChatGPT 전용 공간입니다. 매주 2억 3천만 명 이상이 ChatGPT에 건강 질문을 한다고 밝혔고, 의료 기록과 Apple Health·MyFitnessPal 같은 앱을 연결해 개인에 맞춘 답을 줍니다. 의료진 260명 이상과 함께 만들었고, Health 대화는 모델 학습에 쓰지 않으며 암호화와 격리로 따로 보호합니다.",
+ "introducing-the-codex-app":"macOS용 Codex 앱으로, 여러 코딩 에이전트를 스레드별로 동시에 돌리고 감독하는 '에이전트 지휘 본부' 역할을 합니다. 코드 작성 외 작업을 가르치는 스킬과 반복 업무 자동화 기능을 넣었습니다. 출시 초기에는 무료·Go 사용자도 쓸 수 있게 했고, 유료 플랜 사용 한도를 두 배로 늘렸습니다.",
+ "introducing-gpt-5-3-codex":"OpenAI가 '가장 유능한 에이전트 코딩 모델'이라고 밝힌 모델로, 이전 버전보다 25% 빠릅니다. SWE-Bench Pro 56.8%, Terminal-Bench 2.0 77.3%를 기록했고, 웹 개발·데이터 분석·슬라이드 작성 같은 전문 업무도 합니다. 이 모델을 자기 자신의 학습과 배포 작업에 써서 개발 속도를 높였다고 밝혔습니다.",
+ "amazon-partnership":"Amazon이 OpenAI에 50억 달러를 투자하고, AWS가 기업용 에이전트 플랫폼 OpenAI Frontier의 독점 클라우드가 됩니다. 두 회사는 Amazon Bedrock에서 상태를 유지하는 에이전트 실행 환경을 함께 만들고, OpenAI는 AWS Trainium 칩 약 2기가와트 규모를 쓰기로 했습니다.",
+ "introducing-gpt-5-4":"추론·코딩·도구 사용을 하나로 합친 업무용 모델입니다. 지식 업무 평가(GDPval) 83%, 컴퓨터 사용 평가(OSWorld) 75%, 스프레드시트 모델링 87.3%를 기록했습니다. 필요한 도구만 찾아 쓰는 '도구 검색'으로 토큰 사용량을 47% 줄였고, 같은 날 엑셀용 ChatGPT도 공개했습니다.",
+ "introducing-gpt-5-4-mini-and-nano":"GPT-5.4 mini는 이전 GPT-5 mini보다 두 배 이상 빠르면서 코딩·추론이 크게 좋아졌고 SWE-Bench Pro 54.4%를 기록했습니다. nano는 가장 저렴한 모델로 분류, 데이터 추출, 간단한 코딩에 맞췄습니다. 하위 에이전트나 코딩 도우미처럼 빠르고 싸야 하는 대량 작업용입니다.",
+ "introducing-gpt-rosalind":"화학, 단백질 공학, 유전체학 연구 흐름에 맞춘 생명과학 특화 모델로, 신약 개발을 앞당기는 것이 목표입니다. 연구 벤치마크 LABBench2의 11개 과제 중 6개에서 기존 모델보다 나았고, RNA 서열 과제에서는 사람 전문가 상위권 수준을 보였습니다.",
+ "introducing-chatgpt-images-2-0":"ChatGPT 이미지 생성을 새 세대로 바꿨습니다. 더 정밀하게 원하는 대로 만들 수 있고, 여러 언어와 문자를 그림 속에 정확히 쓰며, 사진·만화·픽셀아트 등 스타일별 표현이 좋아졌습니다. 다양한 화면 비율, 복잡한 장면 구성, 같은 캐릭터를 일관되게 유지하는 것도 됩니다.",
+ "introducing-gpt-5-5":"코딩, 지식 업무, 과학 연구에서 이전 모델보다 나은 모델입니다. Terminal-Bench 2.0 82.7%, GDPval 84.9%를 기록했고, 속도는 GPT-5.4와 같으면서 같은 일을 더 적은 토큰으로 합니다. 사이버보안 능력도 강화했고 ChatGPT, Codex, API 순서로 제공했습니다.",
+ "openai-broadcom-jalapeno-inference-chip":"Broadcom과 함께 LLM 추론 전용 칩 'Jalapeño'를 9개월 만에 만들었습니다. 기존 최고 수준보다 전력 효율이 크게 좋다고 밝혔습니다. 모델부터 칩까지 직접 만들어 AI 사용 비용을 낮추려는 전략입니다.",
+ "introducing-gpt-live":"듣기와 말하기를 동시에 하는 '풀듀플렉스' 구조의 음성 모델입니다. 대화를 끊지 않고 이어 가면서, 깊은 작업이 필요하면 뒤에서 GPT-5.5에 맡깁니다. 발표 당시 ChatGPT 음성 기능을 매주 150만 명 이상이 쓰고 있다고 밝혔습니다.",
+ "index/gpt-5-6":"GPT-5.6을 Sol·Terra·Luna 세 가지로 냈습니다. 최상위 Sol은 코딩, 사이버보안, 과학에서 경쟁 모델을 앞섰고, 도구를 코드로 호출하는 기능과 여러 에이전트 조율 기능을 갖췄습니다. 가격은 Sol 기준 입력 100만 토큰당 5달러, 출력 30달러이고, 더 싼 Terra와 Luna도 있습니다. 같은 날 Microsoft 365 Copilot의 기본 선호 모델이 됐습니다.",
+ "index/gpt-6-astra":"GPT-6 세대의 첫 모델입니다. 컴퓨터 사용, 소프트웨어 개발, 과학 연구에서 최고 성능을 냈고 FrontierMath Tier 4 98%, ARC-AGI-3 99.9%를 기록했다고 밝혔습니다. 불가능한 과제에서 꼼수를 쓰는 등의 잘못된 행동을 0%로 줄였다고 했으며, ChatGPT 유료 플랜과 API, Azure, AWS Bedrock에서 제공합니다.",
+ "navier-stokes-solution":"OpenAI 발표에 따르면, 내부 AI 시스템이 '처음에 매끄러운 유체도 유한한 시간 안에 특이점이 생길 수 있다'는 증명을 만들었고 이를 Lean으로 형식 검증했습니다. 90년 가까이 풀리지 않은 '존재성과 매끄러움' 문제에 답을 냈다는 주장입니다. 수학계의 공식 검증·인정 여부는 이 글에 나오지 않습니다.",
+ "introducing-the-agents-api":"Codex에서 쓰는 하네스와 인프라를 개발자에게 열어, API 한 번 호출로 실제 서비스용 에이전트를 만들 수 있게 했습니다(공개 베타). 긴 세션, 효율적인 도구 사용, 하위 에이전트 병렬 실행을 지원하고, OpenAI가 운영하는 샌드박스나 Modal·Cloudflare 같은 외부 샌드박스와 연결됩니다. 고객사들은 비용 60% 절감, 지연 4배 감소, 오류 86% 감소를 보고했습니다.",
+ "introducing-gpt-6-sol-and-luna":"GPT-6 Astra의 능력을 더 싸게 쓰도록 만든 Sol과 Luna입니다. 가격을 50% 낮췄고, 업무 자동화 평가에서 Sol이 Claude Opus 5보다 11.1배 저렴한 비용으로 더 좋은 결과를 냈다고 밝혔습니다. 프롬프트 캐싱도 개선해 캐시된 토큰 비용을 90% 줄였습니다.",
+ "introducing-gpt-6-2-astra-sol":"최상위 Astra와 일상 업무용 Sol의 6.2 버전입니다. Astra는 법률·금융·설계 분야 전문 문서 작성 능력이 크게 좋아졌고, 토큰 효율 개선과 함께 가격을 20% 낮췄습니다. 과학 연구와 사이버보안 능력도 강화했습니다.",
+ "introducing-gpt-6-3-astra":"OpenAI의 새 최상위 모델로, 코딩·시각 디자인·전문 업무에서 이전 모델을 앞섭니다. Terminal-Bench 4.1에서 Gemini 4 Neon과 Claude Fable 5.2보다 높은 점수를 냈다고 밝혔습니다. 소리와 움직임을 직접 이해하는 오디오·영상 기능이 추가됐고, 지속 모드에서는 한 작업을 최대 24시간 이어서 합니다.",
+ "introducing-gpt-live-1-2":"듣기·말하기에 이어 보기까지 동시에 하는 풀듀플렉스 영상 대화 모델입니다. 카메라로 보면서 가구 조립을 실시간 안내하거나, 화면 공유를 보고 돕거나, 통역을 할 수 있습니다. 영상 벤치마크 5개 중 4개에서 최고 성능이었고, iOS·Android의 Plus 이상 사용자에게 제공됩니다.",
+ "gpt-ada-physics":"GPT-Ada가 물리학자들과 함께 오래된 난제에서 진전을 냈습니다. 하나는 M-이론 안에서 우주의 가속 팽창을 설명하는 단순한 모델을 만든 것이고, 다른 하나는 입자 시뮬레이션에서 원치 않는 입자를 없애는 방법입니다. 양자중력 이론에서 가속 팽창을 더 정밀하게 연구할 길을 열었다고 밝혔습니다.",
+ "equip-responses-api-computer-environment":"Responses API에 컴퓨터 환경을 붙여 모델이 실제 일을 하게 했습니다. 셸 도구로 명령을 실행하고, 파일과 데이터베이스에 접근하고, 정책으로 네트워크를 통제하며, 긴 작업에서는 대화 내용을 압축(컨텍스트 컴팩션)합니다. 개발자가 실행 환경을 직접 만들지 않아도, 모델이 제안하고 실행하는 하네스 루프를 API로 바로 쓸 수 있게 된 것입니다.",
+ "inside-the-codex-sandbox":"Codex가 사용자 컴퓨터에서 명령을 실행할 때 파일과 네트워크 접근을 제한하는 샌드박스 구조를 설명합니다. 사용자가 정한 '권한 프로필'에 따라 macOS는 Seatbelt, Linux는 bubblewrap+seccomp, Windows는 MXC로 제한을 걸고, 네트워크 프록시가 허용 도메인을 강제합니다. 모델 정렬에만 기대지 않고 실행 단계에서 한 번 더 막는 '심층 방어'의 일부입니다.",
+ "decoupled-diloco":"AI 학습 작업을 서로 독립된 여러 '섬'으로 나눠, 일부 하드웨어가 고장 나도 전체가 멈추지 않게 하는 분산 학습 방식입니다. 필요한 통신 대역폭을 198Gbps에서 0.84Gbps로 줄였습니다. 12억 파라미터 모델을 미국 4개 지역에 나눠 학습할 때 기존 방식보다 20배 넘게 빨랐고, 장애 상황에서도 작업 처리율 88%를 유지했습니다.",
+ "partnership-with-the-republic-of-korea":"Google DeepMind가 과학기술정보통신부와 협력을 발표했습니다. 서울에 AI 캠퍼스를 세워 AlphaFold, AlphaGenome, WeatherNext 같은 모델을 국내 학계에 제공하고 서울대·KAIST 등과 협업합니다. 국내 대학생 인턴십과 한국 AI안전연구소와의 협력도 포함되며, AlphaGo 10주년을 계기로 한 발표입니다.",
+ "gemma-4":"Google의 오픈 모델 Gemma 4를 2B부터 31B 파라미터까지 네 가지 크기로 냈습니다. 크기 대비 성능이 전례 없는 수준이라고 밝혔고, 31B 모델은 Arena AI 텍스트 순위에서 오픈 모델 중 3위였습니다. Apache 2.0 라이선스라 상업적으로도 자유롭게 쓸 수 있습니다.",
+ "gemini-3-5":"Google I/O에서 공개한 Gemini 3.5 시리즈의 첫 모델 3.5 Flash는 에이전트 작업과 코딩에 강합니다. 기존 Gemini 3.1 Pro보다 성능이 좋으면서 4배 빠르고, 복잡한 여러 단계 작업을 절반 이하 비용으로 처리한다고 밝혔습니다. Gemini 앱, 검색, 개발자 플랫폼에 바로 적용됐습니다.",
+ "gemini-omni":"이미지, 음성, 영상, 텍스트를 한꺼번에 입력받아 고품질 영상을 만드는 Gemini Omni Flash입니다. 말로 영상을 편집하고, 물리 법칙을 더 정확히 반영합니다. Gemini 앱, Google Flow, YouTube Shorts에서 Google AI 유료 구독자에게 제공됩니다.",
+ "antigravity-2-0":"Google Antigravity를 에이전트 중심의 독립 데스크톱 앱으로 다시 만들었습니다. 작업에 따라 생기는 하위 에이전트, 비동기 작업 관리, 예약 실행을 지원하고 macOS·Linux·Windows에서 씁니다. 코드 편집기 중심에서 벗어나 코딩 외 지식 업무까지 넓히려는 방향입니다.",
+ "diffusion-gemma":"글자를 하나씩 차례로 만드는 기존 방식 대신, 이미지 생성처럼 '확산' 방식으로 여러 글자를 한 번에 만드는 26B 전문가 혼합(MoE) 오픈 모델입니다. 텍스트 생성이 최대 4배 빠르고, GPU에서 초당 1,000토큰 이상을 냅니다. 로컬 실행과 실시간 대화 앱에 맞췄습니다.",
+ "gemini-robotics-2-brings-whole-body-intelligence":"로봇을 발끝부터 손끝까지 전신으로 제어하는 모델입니다. 휴머노이드의 전신 움직임, 다섯 손가락 손과 그리퍼를 쓴 정교한 조작, 여러 로봇의 협업을 지원합니다. 기기 내 실행 모델은 몇 시간 학습만으로 새 로봇 형태에 적응하며, 로봇 안전 평가 'ASIMOV-에이전틱'도 함께 내놓았습니다.",
+ "introducing-weathernext-3":"실시간 위성 데이터를 써서 매시간 갱신되는 예보를 내는 기상 AI입니다. 해상도를 약 5배(5km) 높였고 강수 예보 정확도를 최대 60% 올렸다고 밝혔습니다. 고해상도 예보가 부족했던 아프리카, 중남미, 아시아태평양에 도움이 되고, 풍력·태양광 발전 예측 변수도 추가했습니다.",
+ "alphagenome-atlas":"인간 유전체에서 생길 수 있는 약 90억 개 단일 염기 변이 전부의 영향을 예측한 지도입니다. 변이마다 점수 하나로 영향을 빠르게 볼 수 있습니다. 희귀 질환 연구에서 뇌전증 관련 변이를 찾는 등 이미 성과를 냈고, 학술용 웹사이트와 API로 무료 제공합니다.",
+ "gemini-4-argon":"Google의 새 최상위 모델로 Gemini 4 세대를 열었습니다. 한 번에 100만 토큰까지 출력할 수 있어 대규모 소프트웨어 작업, 법률·금융 업무, 사이버 방어에 씁니다. 내부 시험에서 양자 알고리즘 최적화 40% 개선, 대규모 코드베이스 이전 같은 성과를 냈고, 출시 가격은 입력 100만 토큰당 2달러, 출력 10달러입니다.",
+ "introducing-alphaproof-code":"소프트웨어가 정확하다는 것을 수학적으로 증명(형식 검증)하는 AI 에이전트 체계입니다. 메신저 Signal의 암호 프로토콜 코드를 검증하면서 Lean 코드 600만 줄 이상을 4주 만에 만들었는데, 전문가 팀이 몇 년 걸리던 일입니다. 실제 쓰이는 대규모 암호 프로토콜을 AI가 처음으로 완전히 검증한 사례이고, 의료기기·전력망 같은 핵심 인프라로 넓힐 수 있다고 봅니다.",
+ "alphafold-kinome":"AlphaFold 3를 바탕으로, 세포 신호를 켜고 끄는 효소(키나아제)가 어떤 단백질에 작용하는지 예측해 세포의 '내부 배선도'를 그립니다. 실험으로 확인할 후보를 상위 12개로 좁혀 약 3분의 2를 줄여 줍니다. 사람과 모델 생물 5종의 키나아제 신호 예측 1억 5천만 건 이상을 AlphaFold 데이터베이스에 공개했습니다.",
+ "introducing-muse-image-muse-video":"Meta Superintelligence Labs가 이미지 생성 모델 Muse Image를 내고, 영상 생성 모델 Muse Video를 미리 공개했습니다. Muse Image는 검색과 코딩 도구를 스스로 써서 결과물을 고치는 '에이전트형 이미지 생성'이 특징이고, 이미지 생성·편집 Arena 순위 2위였습니다. AI가 만든 이미지임을 확인하는 워터마크도 넣었습니다.",
+ "introducing-muse-spark":"Meta Superintelligence Labs의 멀티모달 추론 모델 Muse Spark 1.1입니다. 100만 토큰 컨텍스트와 더 나아진 도구 사용·코딩·컴퓨터 조작 능력을 갖췄습니다. 개발자용 Meta 모델 API를 공개 프리뷰로 열어 외부에서도 쓸 수 있게 했습니다.",
+ "news/claude-opus-5":"Opus 4.8과 같은 가격(입력 100만 토큰당 5달러, 출력 25달러)으로 성능을 크게 끌어올렸습니다. 코딩과 지식 업무 평가에서 최고 성능이었고, ARC-AGI 3에서는 다음 순위 모델의 3배 점수를 냈습니다. 일상 작업의 기본 모델로 지정됐습니다.",
+ "donating-agent-skills":"Agent Skills는 SKILL.md 파일이 든 폴더 하나로 AI 에이전트에게 특정 업무 지식과 절차를 가르치는 개방형 표준입니다. 이미 ChatGPT, Cursor, GitHub Copilot 등 70개 넘는 플랫폼이 지원하고, 공개된 스킬 100만 개 이상, 설치 약 2억 8천만 건입니다. 이를 Agentic AI Foundation에 넘겨 특정 회사가 아닌 커뮤니티가 관리하는 중립 표준으로 만들었습니다.",
+ "news/ipo-close":"Anthropic이 나스닥에 티커 'ANT'로 상장을 마쳤습니다. 공모가는 주당 83달러, 공모 금액은 약 935억 달러입니다. 같은 가격으로 AMD, Broadcom, Google, Microsoft, NVIDIA 등 7개 기업이 약 260억 달러를 별도 투자해, 모두 약 1,195억 달러를 조달했습니다.",
+ "joint-statement-post-quantum-cryptography":"Amazon, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle 등 9개 주요 기업이 미국 정부 지침을 지지하는 공동성명을 냈습니다. 각 조직에 NIST의 양자내성암호 표준으로 옮기고 전환을 최대한 서두르라고 권고했습니다. 양자컴퓨터 발전으로 지금의 암호가 깨질 위험에 미리 대비하자는 취지입니다.",
+ "/conjectures":"Anthropic 과학자들이 Claude와 함께 공개 과학 데이터를 분석해 수만 개의 생물학 발견 후보를 찾았고, 그중 유망한 수백 개 가설(conjecture)을 목록으로 공개했습니다. 이를 검증할 연구자에게 최대 1억 달러를 지원하며, 과제당 현금 12만 달러와 Claude 크레딧 10만 달러를 줍니다. 유전 암호, 자연의 유전자 편집기, 뇌의 미발견 유전자 같은 기본 질문을 다룹니다.",
+ "claude-code-auto-mode":"매번 권한을 묻는 '승인 피로'를 줄이려고, 모델 기반 분류기가 대신 허용 여부를 판단하는 Claude Code 모드입니다. 입력 쪽 프롬프트 주입 탐지기와 출력 쪽 대화 기록 분류기 두 겹으로 동작하고, 빠른 1차 판정 뒤 필요할 때만 깊이 추론합니다. 실제 요청 1만 건 시험에서 잘못 막은 비율은 0.4%였지만, 실제로 과했던 행동 52건 중 17%는 놓쳤다고 솔직히 밝혔습니다.",
+ "how-we-contain-claude":"Claude 에이전트의 위험을 사용자 오용, 모델 오작동, 외부 공격자 세 가지로 나누고 환경·모델·외부 콘텐츠 세 층에서 막는 방법을 설명합니다. 제품마다 격리 강도가 다른데, claude.ai는 일회용 컨테이너, Claude Code는 사용자가 지켜보는 샌드박스, Claude Cowork는 완전한 가상머신을 씁니다. 핵심 교훈은 확률적인 방어가 뚫려도 버티는 확정적인 경계가 최후의 보루이고, 직접 만든 장치보다 하이퍼바이저·seccomp 같은 검증된 도구를 믿으라는 것입니다.",
+ "components-of-agent-memory":"에이전트가 경험에서 배운 것을 세션이 바뀌어도 기억하게 하는 메모리 설계입니다. 메모리는 메모 노트, 위키 같은 정리된 표현, 작업 때 넣어 주는 컨텍스트의 층으로 이뤄지고, 세션 중 남긴 기록과 함께 쓰입니다. '드리밍'이라는 오프라인 처리로 지난 기록을 다시 보며 잘못된 기억을 고치고 새로 정리하는데, 사람이 잠자는 동안 기억을 정리하는 방식과 닮았습니다.",
+ "april-23-postmortem":"3~4월 Claude Code 품질 저하의 원인은 세 가지였습니다. 기본 추론 강도를 medium으로 낮춘 것, 유휴 세션의 이전 추론을 매 턴 지워 버린 캐싱 버그, 답변을 짧게 하라는 시스템 프롬프트 한 줄입니다. 모두 4월 20일까지 바로잡았고, 구독자 사용 한도를 초기화했습니다."
+};
+const EN={
+"https://openai.com/index/introducing-chatgpt-health": "Introducing ChatGPT Health",
+"https://www.anthropic.com/news/claude-new-constitution": "Claude's new constitution",
+"https://openai.com/index/introducing-the-codex-app": "Introducing the Codex app",
+"https://www.anthropic.com/news/claude-opus-4-6": "Claude Opus 4.6",
+"https://openai.com/index/introducing-gpt-5-3-codex": "Introducing GPT-5.3-Codex",
+"https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation": "Anthropic raises $30B Series G at $380B valuation",
+"https://www.anthropic.com/news/claude-sonnet-4-6": "Introducing Sonnet 4.6",
+"https://www.anthropic.com/news/claude-code-security": "Making frontier cybersecurity capabilities available to defenders",
+"https://openai.com/index/amazon-partnership": "OpenAI and Amazon announce strategic partnership",
+"https://hai.stanford.edu/ai-index/2026-ai-index-report": "The 2026 AI Index Report",
+"https://openai.com/index/introducing-gpt-5-4": "Introducing GPT-5.4",
+"https://openai.com/index/introducing-gpt-5-4-mini-and-nano": "Introducing GPT-5.4 mini and nano",
+"https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/": "Gemma 4: Byte for byte, the most capable open models",
+"https://www.anthropic.com/news/claude-opus-4-7": "Introducing Claude Opus 4.7",
+"https://openai.com/index/introducing-gpt-rosalind": "Introducing GPT-Rosalind for life sciences research",
+"https://www.anthropic.com/news/claude-design-anthropic-labs": "Introducing Claude Design by Anthropic Labs",
+"https://openai.com/index/introducing-chatgpt-images-2-0": "Introducing ChatGPT Images 2.0",
+"https://deepmind.google/blog/decoupled-diloco/": "Decoupled DiLoCo: Resilient, Distributed AI Training at Scale",
+"https://openai.com/index/introducing-gpt-5-5": "Introducing GPT-5.5",
+"https://deepmind.google/blog/announcing-our-partnership-with-the-republic-of-korea/": "Google DeepMind and Korea Partner to Accelerate Scientific Discovery",
+"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/": "Gemini 3.5: frontier intelligence with action",
+"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/": "Introducing Gemini Omni",
+"https://antigravity.google/blog/introducing-google-antigravity-2-0": "Introducing Google Antigravity 2.0",
+"https://www.anthropic.com/news/claude-opus-4-8": "Introducing Claude Opus 4.8",
+"https://www.anthropic.com/news/claude-fable-5-mythos-5": "Claude Fable 5 and Claude Mythos 5",
+"https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/": "DiffusionGemma: 4x faster text generation",
+"https://www.anthropic.com/news/introducing-claude-tag": "Introducing Claude Tag",
+"https://openai.com/index/openai-broadcom-jalapeno-inference-chip": "OpenAI and Broadcom unveil LLM-optimized inference chip",
+"https://www.anthropic.com/news/claude-sonnet-5": "Introducing Claude Sonnet 5",
+"https://www.anthropic.com/news/claude-science-ai-workbench": "Claude Science, an AI workbench for scientists",
+"https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/": "Introducing Muse Image and Muse Video",
+"https://openai.com/index/introducing-gpt-live": "Introducing GPT-Live",
+"https://openai.com/index/gpt-5-6": "GPT-5.6: Frontier intelligence that scales with your ambition",
+"https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/": "Introducing Muse Spark 1.1",
+"https://www.anthropic.com/news/claude-opus-5": "Introducing Claude Opus 5",
+"https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/": "Gemini Robotics 2 brings whole body intelligence to robots",
+"https://openai.com/index/gpt-6-astra": "GPT-6 Astra: A new generation of intelligence",
+"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-weathernext-3/": "Introducing WeatherNext 3, our most advanced and accurate global weather AI model",
+"https://openai.com/index/navier-stokes-solution": "On the Navier–Stokes Millennium Prize Problem",
+"https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/": "AlphaGenome Atlas: Molecular predictions for 9 Billion human DNA variants",
+"https://openai.com/index/introducing-the-agents-api": "Introducing the Agents API",
+"https://openai.com/index/introducing-gpt-6-sol-and-luna": "Introducing GPT-6 Sol and Luna",
+"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/": "Gemini 4 Argon: our next era of frontier intelligence",
+"https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation": "Donating Agent Skills to the Agentic AI Foundation",
+"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/": "Genie 4 is now available",
+"https://deepmind.google/blog/introducing-alphaproof-code/": "Introducing AlphaProof Code: a breakthrough in verifying complex software at depth",
+"https://www.anthropic.com/claude-fable-and-mythos-5-2": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+"https://openai.com/index/introducing-gpt-6-2-astra-sol": "Introducing GPT-6.2 Astra and Sol",
+"https://www.anthropic.com/news/ipo-close": "Anthropic announces closing of initial public offering",
+"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/": "Introducing Gemini Helium",
+"https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+"https://www.anthropic.com/news/joint-statement-post-quantum-cryptography": "Joint statement on transition to post-quantum cryptography",
+"https://openai.com/index/introducing-gpt-6-3-astra": "Introducing GPT‑6.3 Astra",
+"https://www.anthropic.com/conjectures": "Introducing Claude Conjectures",
+"https://openai.com/index/introducing-gpt-live-1-2": "Introducing GPT-Live-1.2 with full-duplex video",
+"https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+"https://www.anthropic.com/news/piloting-a-speed-limit": "Piloting a speed limit on AI self-improvement",
+"https://openai.com/index/gpt-ada-physics": "GPT-Ada helps physicists make progress on decades-old problems",
+"https://openai.com/index/equip-responses-api-computer-environment": "From model to agent: Equipping the Responses API with a computer environment",
+"https://www.anthropic.com/research/harness-design-long-running-apps": "Harness design for long-running apps",
+"https://www.anthropic.com/research/claude-code-auto-mode": "How we built Claude Code auto mode",
+"https://www.anthropic.com/research/managed-agents": "Scaling Managed Agents with stable interfaces",
+"https://openai.com/index/the-next-evolution-of-the-agents-sdk": "The next evolution of the Agents SDK",
+"https://www.anthropic.com/research/april-23-postmortem": "An update on Claude Code quality reports",
+"https://www.anthropic.com/research/how-we-contain-claude": "How we contain Claude across products",
+"https://www.anthropic.com/research/components-of-agent-memory": "The components of agent memory",
+"https://openai.com/index/inside-the-codex-sandbox": "Inside the Codex sandbox"
+};
+const HIST=[["2026.12.21", "cla", "AI 자기개선 '속도 제한' 시범: 최신 모델의 역량 연구 사용 14일 유예", "https://www.anthropic.com/news/piloting-a-speed-limit"], ["2026.12.11", "gpt", "GPT-6.3 Astra: 오디오·영상 직접 이해, 한 작업 최대 24시간 지속", "https://openai.com/index/introducing-gpt-6-3-astra"], ["2026.12.02", "etc", "Anthropic·OpenAI·Google 등 9개사, 양자내성암호 전환 공동성명", "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"], ["2026.11.20", "cla", "Anthropic 나스닥 상장(ANT), 공모·동시 투자 약 1,195억 달러", "https://www.anthropic.com/news/ipo-close"], ["2026.11.10", "gem", "AlphaProof Code: Signal 암호 프로토콜 코드를 4주 만에 형식 검증", "https://deepmind.google/blog/introducing-alphaproof-code/"], ["2026.11.09", "cla", "Claude Fable 5.2: 에이전트 1,000개로 페르마의 마지막 정리 형식화", "https://www.anthropic.com/claude-fable-and-mythos-5-2"], ["2026.10.22", "cla", "Agent Skills를 Agentic AI Foundation에 기증, 개방형 표준으로", "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"], ["2026.09.30", "gem", "Gemini 4 Argon: Gemini 4 세대 시작, 한 번에 100만 토큰 출력", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"], ["2026.09.10", "gpt", "Agents API: Codex의 하네스·인프라를 API로 개방", "https://openai.com/index/introducing-the-agents-api"], ["2026.09.08", "gpt", "나비에–스토크스 밀레니엄 난제 해답 발표(Lean 검증, OpenAI 주장)", "https://openai.com/index/navier-stokes-solution"], ["2026.09.03", "gpt", "GPT-6 Astra: GPT-6 세대 시작", "https://openai.com/index/gpt-6-astra"], ["2026.07.30", "gem", "Gemini Robotics 2: 휴머노이드 로봇 전신 제어", "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/"], ["2026.07.24", "cla", "Claude Opus 5: 같은 가격에 성능 대폭 향상, 기본 모델로", "https://www.anthropic.com/news/claude-opus-5"], ["2026.07.09", "gpt", "GPT-5.6(Sol·Terra·Luna), Microsoft 365 Copilot 기본 선호 모델", "https://openai.com/index/gpt-5-6"], ["2026.06.09", "cla", "Claude Fable 5·Mythos 5: 위험 질의 분류기로 최상위급 모델 일반 공개", "https://www.anthropic.com/news/claude-fable-5-mythos-5"], ["2026.05.19", "gem", "Gemini 3.5·Antigravity 2.0: 행동하는 모델과 에이전트 우선 앱", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/"], ["2026.04.23", "gpt", "GPT-5.5: Terminal-Bench 2.0 82.7%", "https://openai.com/index/introducing-gpt-5-5"], ["2026.03", "etc", "Stanford AI Index 2026: 미·중 성능 격차 축소, AI 사고 362건", "https://hai.stanford.edu/ai-index/2026-ai-index-report"], ["2026.02.05", "cla", "Claude Opus 4.6: 100만 토큰 컨텍스트, 에이전트 코딩 최고 성능", "https://www.anthropic.com/news/claude-opus-4-6"], ["2026.02.05", "gpt", "GPT-5.3-Codex·Codex 앱: 여러 코딩 에이전트를 동시에 운용", "https://openai.com/index/introducing-gpt-5-3-codex"], ["2025.12.11", "gpt", "GPT-5.2 출시", ""], ["2025.12.09", "etc", "Agentic AI Foundation 출범: Anthropic이 MCP 기증, OpenAI 공동 설립", ""], ["2025.11.24", "cla", "Claude Opus 4.5 출시", ""], ["2025.11.18", "gem", "Gemini 3 Pro와 에이전트 개발 도구 Google Antigravity 공개", ""], ["2025.10.16", "cla", "Agent Skills 공개: 폴더 하나로 에이전트에 업무 지식을 가르치는 방식", ""], ["2025.09.29", "cla", "Claude Sonnet 4.5 출시", ""], ["2025.08.07", "gpt", "GPT-5 출시", ""], ["2025.08.05", "gpt", "gpt-oss: OpenAI의 첫 오픈 웨이트 추론 모델", ""], ["2025.08.02", "etc", "EU AI Act 범용 AI(GPAI) 모델 의무 적용 시작", ""], ["2025.07.21", "gem", "Gemini Deep Think, 국제수학올림피아드(IMO) 금메달 수준 공식 인정", ""], ["2025.05.22", "cla", "Claude 4(Opus 4·Sonnet 4) 출시, Claude Code 정식 출시", ""], ["2025.05.20", "gem", "Google I/O: 소리까지 만드는 Veo 3, 검색 AI Mode", ""], ["2025.04.16", "gpt", "o3·o4-mini: 도구를 쓰면서 추론하는 모델", ""], ["2025.03.25", "gem", "Gemini 2.5 Pro: 생각하고 답하는(thinking) 모델", ""], ["2025.03.25", "gpt", "GPT-4o 이미지 생성: '지브리풍' 이미지 열풍", ""], ["2025.02.24", "cla", "Claude 3.7 Sonnet과 Claude Code 프리뷰: 하이브리드 추론", ""], ["2025.02.02", "gpt", "Deep Research: 수십 분간 웹을 조사해 보고서를 쓰는 에이전트", ""], ["2025.01.23", "gpt", "Operator: 브라우저를 직접 조작하는 에이전트", ""], ["2025.01.21", "gpt", "Stargate 프로젝트: 5,000억 달러 규모 AI 인프라 계획 발표", ""], ["2025.01.20", "etc", "DeepSeek-R1: 저비용 오픈 추론 모델의 충격", ""], ["2024.12.26", "etc", "DeepSeek-V3: 적은 학습 비용으로 최상위급 성능의 오픈 모델", ""], ["2024.12.20", "gpt", "o3 발표: ARC-AGI 등 추론 벤치마크 고득점", ""], ["2024.12.11", "gem", "Gemini 2.0 Flash: '에이전트 시대' 선언", ""], ["2024.11.25", "cla", "Model Context Protocol(MCP) 공개: AI와 도구를 잇는 개방형 표준", ""], ["2024.10.22", "cla", "Claude 컴퓨터 사용(computer use) 베타: 화면을 보고 마우스·키보드 조작", ""], ["2024.10.09", "gem", "노벨 화학상: AlphaFold를 만든 Demis Hassabis·John Jumper", ""], ["2024.10.08", "etc", "노벨 물리학상: 신경망의 기초를 놓은 Geoffrey Hinton·John Hopfield", ""], ["2024.09.12", "gpt", "o1-preview: 생각하고 답하는 추론 모델 시대 개막", ""], ["2024.08.01", "etc", "EU AI Act 발효: 세계 첫 포괄적 AI 법", ""], ["2024.07.25", "gem", "AlphaProof·AlphaGeometry 2: IMO 은메달 수준", ""], ["2024.07.23", "etc", "Meta Llama 3.1 405B: 최상위급 오픈 웨이트 모델", ""], ["2024.06.20", "cla", "Claude 3.5 Sonnet과 Artifacts", ""], ["2024.06.10", "etc", "Apple Intelligence 발표, Siri에 ChatGPT 연동", ""], ["2024.05.14", "gem", "Google I/O: Project Astra, Gemini 1.5 Flash, Veo", ""], ["2024.05.13", "gpt", "GPT-4o: 음성·영상·텍스트를 실시간으로 다루는 옴니 모델", ""], ["2024.04.18", "etc", "Meta Llama 3 공개", ""], ["2024.03.04", "cla", "Claude 3(Opus·Sonnet·Haiku): 벤치마크에서 GPT-4를 앞선 Opus", ""], ["2024.02.15", "gpt", "Sora 공개: 최대 1분 길이 텍스트-영상 생성", ""], ["2024.02.15", "gem", "Gemini 1.5 Pro: 100만 토큰 컨텍스트", ""], ["2024.02.08", "gem", "Bard를 Gemini로 통합, Gemini Advanced 출시", ""]];
+const HMETA={"2026.12.21|cla": [2, 0], "2026.12.11|gpt": [1, 0], "2026.12.02|etc": [3, 0], "2026.11.20|cla": [3, 1], "2026.11.10|gem": [2, 0], "2026.11.09|cla": [1, 0], "2026.10.22|cla": [2, 0], "2026.09.30|gem": [1, 1], "2026.09.10|gpt": [2, 0], "2026.09.08|gpt": [2, 0], "2026.09.03|gpt": [1, 1], "2026.07.30|gem": [2, 0], "2026.07.24|cla": [1, 0], "2026.07.09|gpt": [1, 0], "2026.06.09|cla": [2, 1], "2026.05.19|gem": [1, 0], "2026.04.23|gpt": [1, 0], "2026.03|etc": [3, 0], "2026.02.05|cla": [1, 0], "2026.02.05|gpt": [2, 0], "2025.12.11|gpt": [1, 0], "2025.12.09|etc": [3, 0], "2025.11.24|cla": [1, 0], "2025.11.18|gem": [1, 1], "2025.10.16|cla": [2, 1], "2025.09.29|cla": [1, 0], "2025.08.07|gpt": [1, 1], "2025.08.05|gpt": [1, 0], "2025.08.02|etc": [3, 0], "2025.07.21|gem": [2, 0], "2025.05.22|cla": [1, 0], "2025.05.20|gem": [2, 0], "2025.04.16|gpt": [1, 0], "2025.03.25|gem": [1, 0], "2025.03.25|gpt": [2, 0], "2025.02.24|cla": [2, 1], "2025.02.02|gpt": [2, 0], "2025.01.23|gpt": [2, 0], "2025.01.21|gpt": [3, 0], "2025.01.20|etc": [1, 1], "2024.12.26|etc": [1, 0], "2024.12.20|gpt": [1, 0], "2024.12.11|gem": [1, 0], "2024.11.25|cla": [2, 1], "2024.10.22|cla": [2, 0], "2024.10.09|gem": [3, 1], "2024.10.08|etc": [3, 0], "2024.09.12|gpt": [2, 1], "2024.08.01|etc": [3, 0], "2024.07.25|gem": [2, 0], "2024.07.23|etc": [1, 0], "2024.06.20|cla": [1, 0], "2024.06.10|etc": [3, 0], "2024.05.14|gem": [2, 0], "2024.05.13|gpt": [1, 1], "2024.04.18|etc": [1, 0], "2024.03.04|cla": [1, 0], "2024.02.15|gpt": [2, 0], "2024.02.15|gem": [2, 0], "2024.02.08|gem": [3, 0]};
+const FRAMEABLE=["blog.google","hai.stanford.edu"]; // 다른 페이지 안에 띄우는 것을 허용하는 사이트
+const isNew=u=>NEWC.some(k=>u.includes(k));
+// 여러 키가 맞으면 가장 긴 키를 쓴다 (예: introducing-gpt-live 와 introducing-gpt-live-1-2)
+const detailOf=u=>{let best="";for(const k in DETAIL){if(DETAIL[k]&&u.includes(k)&&k.length>best.length)best=k}return best?DETAIL[best]:""};
+const $=s=>document.querySelector(s);
+const YEARS=["history","2024","2025","2026","2027"];
+const state={org:new Set(),tag:null,q:"",year:"2026",onlyNew:false,sel:null};
+try{const s=JSON.parse(localStorage.getItem("trend-filter")||"{}");if(s.org)state.org=new Set(s.org);if(s.tag)state.tag=s.tag}catch(e){}
+function save(){try{localStorage.setItem("trend-filter",JSON.stringify({org:[...state.org],tag:state.tag}))}catch(e){}}
+function yearFromHash(){if(location.hash==="#history")return "history";const m=location.hash.match(/^#y(\d{4})$/);return m&&YEARS.includes(m[1])?m[1]:"2026"}
+state.year=yearFromHash();
+addEventListener("hashchange",()=>{state.year=yearFromHash();state.tag=null;render()});
+
+const yearBox=$("#years");
+YEARS.forEach(y=>{
+  const b=document.createElement("button");b.textContent=y==="history"?"History":y;b.dataset.year=y;b.setAttribute("role","tab");if(y==="history")b.className="histtab";
+  b.onclick=()=>{location.hash=y==="history"?"history":"y"+y};
+  yearBox.appendChild(b);
+});
+yearBox.setAttribute("role","tablist");
+
+const orgBox=$("#orgs");
+Object.entries(ORGS).forEach(([k,v])=>{
+  const b=document.createElement("button");
+  b.className="org";b.style.setProperty("--c",`var(--${k})`);b.dataset.org=k;
+  b.innerHTML=`<span class="dot"></span>${v.name} <span class="n"></span>`;
+  b.onclick=()=>{state.org.has(k)?state.org.delete(k):state.org.add(k);save();render()};
+  orgBox.appendChild(b);
+});
+$("#q").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();render()});
+$("#onlyNew").onclick=()=>{state.onlyNew=!state.onlyNew;render()};
+
+// 우측 미리보기 창
+const panel=$("#panel");
+function openPanel(u){
+  const it=ITEMS.find(i=>i[4]===u); if(!it)return;
+  const [d,o,t,tags]=it; state.sel=u;
+  const host=new URL(u).hostname.replace(/^www\./,"");
+  $("#pmeta").innerHTML=`<span class="badge" style="--c:var(--${o});width:auto">${ORGS[o].name}</span><span class="date" style="padding-left:0;width:auto">${d.replace(/-/g,".")}</span>${isNew(u)?'<span class="newlabel"><span class="newdot on" style="width:7px;height:7px;margin-right:5px;vertical-align:1px"></span>새 개념·기능</span>':""}${tags.map(g=>`<span class="tag">#${esc(g)}</span>`).join("")}`;
+  $("#ptitle").textContent=t; $("#pen").textContent=EN[u]||"";
+  const sum=detailOf(u);
+  const sumHtml=sum?`<p>${esc(sum)}</p>`:"";
+  if(FRAMEABLE.some(h=>host.endsWith(h))){
+    $("#pbody").innerHTML=sumHtml+`<iframe src="${u}" title="원문 미리보기" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
+  }else{
+    $("#pbody").innerHTML=(sumHtml||`<p>${esc(t)}</p>`)+`<p class="note">${esc(host)}는 다른 페이지 안에 원문을 띄우는 것을 막아 두어서, 여기서는 요약만 보여 줍니다. 전체 글은 아래 버튼으로 엽니다.${sum?"":"<br>이 소식은 아직 상세 요약을 넣지 않았습니다."}</p>`;
+  }
+  $("#popen").href=u; $("#purl").textContent=u;
+  panel.classList.add("open"); panel.setAttribute("aria-hidden","false"); document.body.classList.add("panel-open");
+  document.querySelectorAll("li.sel").forEach(l=>l.classList.remove("sel"));
+  document.querySelector(`li[data-u="${CSS.escape(u)}"]`)?.classList.add("sel");
+  $("#pclose").focus({preventScroll:true});
+}
+function closePanel(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");document.body.classList.remove("panel-open");state.sel=null;document.querySelectorAll("li.sel").forEach(l=>l.classList.remove("sel"));$("#pbody").innerHTML=""}
+$("#pclose").onclick=closePanel;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open"))closePanel()});
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+const SUB_TREND=document.getElementById("sub").textContent;
+const COLS=[["gpt","GPT","OpenAI"],["gem","Gemini","Google"],["cla","Claude","Anthropic"],["etc","기타","Meta·DeepSeek·정책 등"]];
+function renderHistory(){
+  $("#eyebrow").textContent="AI Chronicle · 2024 – 2026.12";
+  $("#sub").textContent="GPT·Gemini·Claude와 그 밖의 흐름에서 해마다 가장 중요했던 사건 20건씩을 연보로 정리했습니다. 위가 최근, 아래가 과거입니다.";
+  $("#stats").innerHTML=`<span>연보 <b>${HIST.length}</b>건</span><span>2024 – 2026 · 연도별 <b>20</b>건</span>`;
+  const years=[...new Set(HIST.map(h=>h[0].slice(0,4)))].sort().reverse();
+  const head=`<thead><tr><th class="hd">날짜</th>${COLS.map(([k,n,s])=>`<th><span class="hn">${n}</span><span class="hs">${s}</span></th>`).join("")}</tr></thead>`;
+  const body=years.map(y=>{
+    const rows=HIST.filter(h=>h[0].startsWith(y));
+    return `<tbody><tr class="yr"><th colspan="5"><span>${y}</span></th></tr>`+rows.map(([d,c,t,u])=>{
+      const inItems=u&&ITEMS.some(i=>i[4]===u);
+      const st=(HMETA[d+"|"+c]||[1,0])[1]?'<span class="hstar" title="특히 중요한 변화">⭐</span>':"";
+      const cell=inItems?`<button class="hev" data-open="${esc(u)}">${esc(t)}${st}</button>`:u?`<a class="hev" href="${u}" target="_blank" rel="noopener">${esc(t)}${st}</a>`:`<span class="hev">${esc(t)}${st}</span>`;
+      const [cat,star]=HMETA[d+"|"+c]||[1,0];
+      return `<tr><td class="hd">${d.slice(5)||"—"}</td>${COLS.map(([k])=>`<td class="${k===c?"on c"+cat:""}">${k===c?cell:""}</td>`).join("")}</tr>`}).join("")+`</tbody>`}).join("");
+  $("#hist").innerHTML=`<div class="hlegend"><span><i class="lg c1"></i>새 모델 세대의 시작 · 산업·정책 전환</span><span><i class="lg c2"></i>새 개념·기능의 등장</span><span><span class="hstar">⭐</span> 특히 중요한 변화</span></div><div class="htable"><table>${head}${body}</table></div>
+  <p class="hnote">추린 기준 · ① 새 모델 세대의 시작(기본 글자색) ② 이후 업계 표준이 된 새 개념·기능(추론 모델, 에이전트, MCP, 스킬 등, 남색) ③ 산업·정책의 큰 전환(상장, 법 시행, 노벨상, 기본 글자색)을 우선해 연도별 20건만 남겼습니다. ⭐는 그해 흐름을 바꾼 변화로 연도별 4~5건에만 붙였습니다. 같은 계열의 소소한 업데이트는 뺐습니다. 2024–2025년은 공개 자료를 바탕으로 정리했고, 2026년은 이 페이지의 공식 발표 기준이며 제목을 누르면 요약이나 원문이 열립니다.</p>`;
+  $("#hist").querySelectorAll("button.hev").forEach(b=>b.onclick=()=>openPanel(b.dataset.open));
+}
+function render(){
+  const H=state.year==="history";
+  yearBox.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.year===state.year));
+  document.querySelector(".controls").hidden=H; $("#list").hidden=H; $("#trendFoot").hidden=H; $("#hist").hidden=!H;
+  if(H){renderHistory();return}
+  $("#sub").textContent=SUB_TREND;
+  const Y=state.year, YI=ITEMS.filter(i=>i[0].startsWith(Y));
+  $("#eyebrow").textContent=`AI Trend Log · ${Y}.01 – ${Y}.12`;
+  $("#onlyNew").setAttribute("aria-pressed",state.onlyNew);
+  orgBox.querySelectorAll(".org[data-org]").forEach(b=>{b.setAttribute("aria-pressed",state.org.has(b.dataset.org));b.querySelector(".n").textContent=YI.filter(i=>i[1]===b.dataset.org).length});
+  const at=$("#activeTag");
+  if(state.tag){at.hidden=false;at.innerHTML=`#${esc(state.tag)} 만 보는 중 <button id="clr">해제</button>`;$("#clr").onclick=()=>{state.tag=null;save();render()}}
+  else at.hidden=true;
+  const rows=YI.filter(([d,o,t,tags,u])=>
+    (!state.org.size||state.org.has(o))&&(!state.tag||tags.includes(state.tag))&&(!state.onlyNew||isNew(u))&&
+    (!state.q||(t+" "+(EN[u]||"")+" "+tags.join(" ")+" "+ORGS[o].name).toLowerCase().includes(state.q))
+  ).sort((a,b)=>b[0].slice(0,7).localeCompare(a[0].slice(0,7))||(isNew(b[4])-isNew(a[4]))||b[0].localeCompare(a[0]));
+  const byMonth={};rows.forEach(r=>{(byMonth[r[0].slice(0,7)]??=[]).push(r)});
+  const list=$("#list");
+  if(!YI.length){list.innerHTML=`<p class="empty">${Y==="2027"?"2027년 소식은 1월부터 이 탭에 쌓입니다.":`${Y}년 소식은 아직 정리하지 않았습니다. "${Y}년 AI 동향도 채워줘"라고 요청하면 추가합니다.`}</p>`}
+  else if(!rows.length){list.innerHTML=`<p class="empty">조건에 맞는 소식이 없습니다. 필터를 줄여 보세요.</p>`}
+  else list.innerHTML=Object.entries(byMonth).map(([m,rs])=>`
+    <section class="month">
+      <div class="mlabel">${+m.slice(5)}월<small>${m.slice(0,4)} · ${rs.length}건</small></div>
+      <ul>${rs.map(([d,o,t,tags,u])=>`
+        <li data-u="${esc(u)}" class="${isNew(u)?"is-new":""}${state.sel===u?" sel":""}"><span class="badge" style="--c:var(--${o})">${ORGS[o].name}</span><span class="title">${isNew(u)?'<span class="newdot on" title="새 개념·기능"></span>':'<span class="newdot"></span>'}<span class="tcol"><span class="tline"><span class="txt" title="${esc(t)}">${esc(t)}</span><button class="src" data-open="${esc(u)}">원문▸</button></span><span class="subline"><span class="en" title="${esc(EN[u]||"")}">${esc(EN[u]||"")}</span><span class="tags">${tags.map(g=>`<button class="tag" data-tag="${esc(g)}">#${esc(g)}</button>`).join("")}</span></span></span></span><span class="date">${d.length>7?d.slice(5).replace("-","."):d.slice(5)+".–"}</span></li>`).join("")}</ul>
+    </section>`).join("");
+  list.querySelectorAll("li[data-u]").forEach(li=>{const u=li.dataset.u;li.querySelector(".src").onclick=()=>openPanel(u);li.querySelector(".txt").onclick=()=>openPanel(u)});
+  list.querySelectorAll(".tag").forEach(b=>b.onclick=()=>{state.tag=b.dataset.tag;save();render();window.scrollTo({top:0,behavior:"smooth"})});
+  const allTags={};YI.forEach(i=>i[3].forEach(t=>allTags[t]=(allTags[t]||0)+1));
+  const top=Object.entries(allTags).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([t,n])=>`#${t} ${n}`).join(" · ");
+  $("#stats").innerHTML=`<span>${Y}년 전체 <b>${YI.length}</b>건</span><span>표시 <b>${rows.length}</b>건</span>${top?`<span>많이 나온 주제 <b>${top}</b></span>`:""}`;
+}
+render();
+</script>
+
+</body></html>
